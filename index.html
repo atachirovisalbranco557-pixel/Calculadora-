@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Calculadora Retro Mobile</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #2c2c2c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+
+        /* Corpo da calculadora adaptado para mobile */
+        .calculator {
+            background-color: #4a4a4a;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: inset -4px -4px 0px #333, inset 4px 4px 0px #666, 0 10px 30px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 350px;
+            border: 4px solid #333;
+        }
+
+        /* Visor estilo LCD clássico */
+        .screen {
+            background-color: #9ead86;
+            color: #1a1d14;
+            width: 100%;
+            height: 80px;
+            text-align: right;
+            margin-bottom: 20px;
+            padding: 15px;
+            font-size: 2.5rem;
+            border-radius: 8px;
+            border: 6px solid #222;
+            box-shadow: inset 0 5px 10px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            overflow-x: auto;
+        }
+
+        /* Grid de botões */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        button {
+            height: 70px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px #222;
+            transition: all 0.05s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px #222;
+        }
+
+        /* Cores Retrô */
+        .num { background-color: #d1d1d1; color: #333; }
+        .op { background-color: #5d5d5d; color: #fff; }
+        .eq { background-color: #e67e22; color: #fff; }
+        .clear { background-color: #b33939; color: #fff; }
+
+        .double { grid-column: span 2; }
+
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <div class="screen" id="display">0</div>
+    <div class="buttons">
+        <button class="clear double" onclick="clearDisplay()">AC</button>
+        <button class="op" onclick="append('/')">÷</button>
+        <button class="op" onclick="append('*')">×</button>
+        
+        <button class="num" onclick="append('7')">7</button>
+        <button class="num" onclick="append('8')">8</button>
+        <button class="num" onclick="append('9')">9</button>
+        <button class="op" onclick="append('-')">-</button>
+
+        <button class="num" onclick="append('4')">4</button>
+        <button class="num" onclick="append('5')">5</button>
+        <button class="num" onclick="append('6')">6</button>
+        <button class="op" onclick="append('+')">+</button>
+
+        <button class="num" onclick="append('1')">1</button>
+        <button class="num" onclick="append('2')">2</button>
+        <button class="num" onclick="append('3')">3</button>
+        <button class="eq" style="grid-row: span 2; height: 155px;" onclick="calculate()">=</button>
+
+        <button class="num double" onclick="append('0')">0</button>
+        <button class="num" onclick="append('.')">.</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+
+    function append(value) {
+        if (display.innerText === '0' && value !== '.') {
+            display.innerText = value;
+        } else {
+            if(display.innerText.length < 10) { // Limite de dígitos para não quebrar o layout
+                display.innerText += value;
+            }
+        }
+    }
+
+    function clearDisplay() {
+        display.innerText = '0';
+    }
+
+    function calculate() {
+        try {
+            // Substitui 'x' e '÷' para o eval entender
+            let result = eval(display.innerText);
+            display.innerText = Number.isInteger(result) ? result : result.toFixed(2);
+        } catch {
+            display.innerText = "Error";
+            setTimeout(clearDisplay, 1000);
+        }
+    }
+</script>
+
+</body>
+</html>
